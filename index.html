@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e5eef3">
+<meta name="description" content="Bajá la montaña en tabla, saltá y hacé volteretas por diez lugares, de las dunas a la ciudad de neón. Se juega con un dedo.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deslizoo">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icono-180.png" type="image/png"><link rel="apple-touch-icon" href="./icono-180.png">
+<title>Deslizoo</title>
+<script>addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.pedidoInstalar = e; });</script>
+  <script type="module" crossorigin src="./assets/index-D5dJ5amC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DhkOV2J_.css">
+</head>
+<body class="cargando" data-vista="inicio">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="i-ajustes"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.500" cy="17" r="2.5"/></g>
+<g id="i-pausa"><path d="M8.500 5.500v13M15.500 5.500v13" stroke-width="3"/></g>
+<g id="i-volver"><path d="M14.500 5 8 12l6.500 7"/></g>
+<g id="i-candado"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2.600"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></g>
+<g id="i-listo"><path d="m5 12.500 4.600 4.600L19.500 7.500"/></g>
+<g id="i-otra"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 3.500v4.200h-4.200"/></g>
+<g id="i-corona"><path d="M4 18.500 3 8l5 3.500L12 5l4 6.500L21 8l-1 10.500z"/></g>
+<g id="i-inicio"><path d="M2.800 19.500 9.300 7.600a1.500 1.500 0 0 1 2.600 0l3 5.500 1.300-2.100a1.300 1.300 0 0 1 2.200 0l3.300 6.800a1.200 1.200 0 0 1-1.100 1.700z"/><path d="m7.300 11.500 2 1.500 1.700-1.500 2 1.300"/></g>
+<g id="i-huella"><path d="M12 12.200c-3.200 0-5.800 3-5.800 5.300 0 1.700 1.300 2.500 2.800 2.300 1.100-.200 2-.6 3-.6s1.900.4 3 .6c1.500.200 2.800-.6 2.800-2.300 0-2.300-2.600-5.300-5.800-5.300z"/><ellipse cx="4.900" cy="11.400" rx="1.700" ry="2.200"/><ellipse cx="19.100" cy="11.400" rx="1.700" ry="2.200"/><ellipse cx="9.200" cy="6.400" rx="1.800" ry="2.400"/><ellipse cx="14.800" cy="6.400" rx="1.800" ry="2.400"/></g>
+<g id="i-taller"><path d="M14.500 6.200a4 4 0 0 0-5.300 5l-5.400 5.400a1.900 1.900 0 0 0 2.700 2.700l5.400-5.400a4 4 0 0 0 5-5.300l-2.500 2.500-2.400-.1-.1-2.400z"/></g>
+<g id="i-meta"><path d="M6 21V4M6 5c4-2.200 7.500 2 12.500 0-1.300 2.700-1.300 5.300 0 8-5 2-8.500-2.200-12.500 0"/></g>
+</defs></svg>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="zona" aria-label="Zona de juego: tocá para saltar, mantené para girar"></div>
+
+<header class="tope" id="tope">
+  <button id="ver-nivel"><span class="avatar" id="avatar"><img alt="" id="mi-foto"></span><span id="nv-txt"></span></button>
+  <span class="pildora plata"><i data-ch></i><b id="plata">0</b></span>
+  <button class="redondo" id="ver-ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" class="ico"><use href="#i-ajustes"/></svg></button>
+</header>
+
+<main id="inicio" class="vista">
+  <h1 class="logo">Deslizoo</h1>
+  <section class="hoja" aria-labelledby="t-metas">
+    <div class="hoja-tit"><h2 id="t-metas">Metas de hoy</h2><p id="record"></p></div>
+    <ul class="metas" id="metas-inicio"></ul>
+    <div class="fila"><button class="principal" id="jugar">Jugar</button><button class="redondo grande" id="zen" aria-label="Modo calma: sin caídas ni puntos"><i data-il="calma"></i><span>Calma</span></button></div>
+  </section>
+</main>
+<main id="personajes" class="vista" hidden><h1 class="titulo" id="p-nombre"></h1><section class="hoja"><p id="p-texto"></p><dl class="barras" id="p-barras"></dl><div class="retratos" id="retratos" role="group" aria-label="Personajes"></div><button class="principal" id="p-accion"></button></section></main>
+<main id="taller" class="vista larga" hidden><h1 class="titulo">Taller</h1><section class="hoja"><ul class="mejoras" id="mejoras"></ul></section></main>
+<main id="metas" class="vista larga" hidden><h1 class="titulo">Metas</h1><section class="hoja" id="metas-hoja"></section></main>
+<nav class="nav" id="nav" aria-label="Secciones">
+  <button data-ir="inicio"><svg class="ico" viewBox="0 0 24 24"><use href="#i-inicio"/></svg><span>Inicio</span></button>
+  <button data-ir="personajes"><svg class="ico" viewBox="0 0 24 24"><use href="#i-huella"/></svg><span>Equipo</span></button>
+  <button data-ir="taller"><svg class="ico" viewBox="0 0 24 24"><use href="#i-taller"/></svg><span>Taller</span></button>
+  <button data-ir="metas"><svg class="ico" viewBox="0 0 24 24"><use href="#i-meta"/></svg><span>Metas</span></button>
+</nav>
+
+<div id="hud" hidden>
+  <div class="hud-izq"><p class="dist"><b id="h-dist">0</b> m</p><p class="pts" id="h-pts"></p><p class="rec" id="h-rec"></p><div class="racha-f" id="racha-f"><div class="medidor" id="medidor"><i></i></div><small id="racha-t"></small></div><div class="poderes" id="poderes"></div></div>
+  <div class="hud-der"><span class="pildora plata" id="h-cuenta"><i data-ch></i><b id="h-ch">0</b></span><button class="redondo" id="pausar" aria-label="Pausa"><svg viewBox="0 0 24 24" class="ico"><use href="#i-pausa"/></svg></button></div>
+  <div class="cerca" id="cerca" aria-hidden="true"><svg class="aro" id="aro" viewBox="-50 -50 100 100"><circle r="45" class="a0"/><circle r="45" class="a1" pathLength="1" transform="rotate(-90)"/><path class="a2" d="m-7 40 7 7 7-7"/></svg><b class="aro-n" id="aro-n"></b><div class="combo" id="combo"><span></span><b></b></div><p class="corto" id="corto"></p></div>
+  <div class="logro" id="logro" role="status"></div><p class="lugar" id="lugar"></p><p class="regreso" id="regreso" aria-hidden="true"></p><p class="guia" id="guia" role="status"></p>
+</div>
+
+<div id="vuelos" aria-hidden="true"></div>
+<div class="capa" id="pausa" role="dialog" aria-modal="true" aria-labelledby="t-pausa" hidden><section class="hoja carta"><canvas class="figura" id="pa-fig" width="560" height="480" aria-hidden="true"></canvas><h2 class="corte" id="t-pausa">Pausa</h2><ul class="metas" id="metas-pausa"></ul><button class="principal" id="seguir">Seguir</button><div class="fila"><button class="secundario" id="reiniciar">Empezar de nuevo</button><button class="secundario" id="salir">Ir al inicio</button></div></section></div>
+<div class="capa abajo" id="fin" role="dialog" aria-modal="true" aria-labelledby="f-tit" hidden><section class="hoja carta"><canvas class="figura" id="f-fig" width="560" height="480" aria-hidden="true"></canvas><h2 class="corte" id="f-tit"></h2><p class="cinta-rec" id="f-rec" hidden>Nuevo récord</p><div class="cifras"><p><b id="f-pts"></b><span>puntos</span></p><p><b id="f-dist"></b><span>metros</span></p><p><b id="f-ch"></b><span>estrellas</span></p></div><ul class="metas" id="metas-fin"></ul><p class="subio" id="f-subio" hidden></p><button class="principal" id="otra">Otra vez</button><div class="fila"><button class="secundario" id="vuelta"></button><button class="secundario" id="a-inicio">Inicio</button></div></section></div>
+<div class="capa" id="ajustes" role="dialog" aria-modal="true" aria-labelledby="t-aj" hidden><section class="hoja carta"><h2 class="corte" id="t-aj">Ajustes</h2><div class="llaves">
+  <label><span>Música</span><input type="checkbox" role="switch" data-aj="musica"></label><label><span>Efectos</span><input type="checkbox" role="switch" data-aj="efectos"></label><label><span>Vibración</span><input type="checkbox" role="switch" data-aj="vibracion"></label>
+  <fieldset><legend>Gráficos</legend><div class="opciones"><label><input type="radio" name="calidad" value="auto"><span>Auto</span></label><label><input type="radio" name="calidad" value="alta"><span>Alta</span></label><label><input type="radio" name="calidad" value="media"><span>Media</span></label><label><input type="radio" name="calidad" value="baja"><span>Baja</span></label></div></fieldset></div>
+  <button class="principal" id="aj-listo">Listo</button><button class="secundario inst-aj" data-instalar hidden>Instalar como aplicación</button><button class="texto" id="borrar">Borrar mi progreso</button></section></div>
+<div id="premio" role="dialog" aria-modal="true" aria-labelledby="pr-nombre" hidden><i class="rayos"></i><i class="fulgor"></i><div class="pr-txt"><p>Se suma al equipo</p><h2 class="titulo" id="pr-nombre"></h2><button class="principal" id="pr-listo">Jugar</button></div></div>
+<button id="entrada" hidden><b class="logo">Deslizoo</b><span>Tocá para empezar</span></button>
+<button class="en-inst" data-instalar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Instalar</button>
+<div class="velo visible" id="velo"><svg class="puntos" viewBox="0 0 40 40" role="img" aria-label="Cargando"><circle cx="20" cy="20" r="15" pathLength="10" stroke-dasharray="0 1" stroke-linecap="round"/></svg></div>
+<div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>
