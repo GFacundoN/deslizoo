@@ -8,9 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deslizoo">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icono-180.png" type="image/png"><link rel="apple-touch-icon" href="./icono-180.png">
 <title>Deslizoo</title>
+<script>window.ponerTema = (t) => { const o = t === 'oscuro' || t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.tema = o ? 'oscuro' : 'claro'; document.querySelector('meta[name=theme-color]').content = o ? '#16344a' : '#e5eef3'; return o; };
+try { ponerTema(JSON.parse(localStorage.getItem('nimbo-1'))?.ajustes?.tema); } catch { ponerTema(); }</script>
 <script>addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.pedidoInstalar = e; });</script>
-  <script type="module" crossorigin src="./assets/index-zPeh7qAJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-aOMsqWvZ.css">
+  <script type="module" crossorigin src="./assets/index-Azcl0PSD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaaeA1ui.css">
 </head>
 <body class="cargando" data-vista="inicio">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -65,6 +67,7 @@
 <div class="capa abajo" id="fin" role="dialog" aria-modal="true" aria-labelledby="f-tit" hidden><section class="hoja carta"><canvas class="figura" id="f-fig" width="560" height="480" aria-hidden="true"></canvas><h2 class="corte" id="f-tit"></h2><p class="cinta-rec" id="f-rec" hidden>Nuevo récord</p><div class="cifras"><p><b id="f-pts"></b><span>puntos</span></p><p><b id="f-dist"></b><span>metros</span></p><p><b id="f-ch"></b><span>estrellas</span></p></div><ul class="metas" id="metas-fin"></ul><p class="subio" id="f-subio" hidden></p><button class="principal" id="otra">Otra vez</button><div class="fila"><button class="secundario" id="vuelta"></button><button class="secundario" id="a-inicio">Inicio</button></div></section></div>
 <div class="capa" id="ajustes" role="dialog" aria-modal="true" aria-labelledby="t-aj" hidden><section class="hoja carta"><h2 class="corte" id="t-aj">Ajustes</h2><div class="llaves">
   <label><span>Música</span><input type="checkbox" role="switch" data-aj="musica"></label><label><span>Efectos</span><input type="checkbox" role="switch" data-aj="efectos"></label><label><span>Vibración</span><input type="checkbox" role="switch" data-aj="vibracion"></label>
+  <fieldset><legend>Tema</legend><div class="opciones tres"><label><input type="radio" name="tema" value="auto"><span>Auto</span></label><label><input type="radio" name="tema" value="claro"><span>Claro</span></label><label><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label></div></fieldset>
   <fieldset><legend>Gráficos</legend><div class="opciones"><label><input type="radio" name="calidad" value="auto"><span>Auto</span></label><label><input type="radio" name="calidad" value="alta"><span>Alta</span></label><label><input type="radio" name="calidad" value="media"><span>Media</span></label><label><input type="radio" name="calidad" value="baja"><span>Baja</span></label></div></fieldset></div>
   <button class="principal" id="aj-listo">Listo</button><button class="secundario inst-aj" data-instalar hidden>Instalar como aplicación</button><button class="texto" id="borrar">Borrar mi progreso</button></section></div>
 <div id="premio" role="dialog" aria-modal="true" aria-labelledby="pr-nombre" hidden><i class="rayos"></i><i class="fulgor"></i><div class="pr-txt"><p>Se suma al equipo</p><h2 class="titulo" id="pr-nombre"></h2><button class="principal" id="pr-listo">Jugar</button></div></div>
