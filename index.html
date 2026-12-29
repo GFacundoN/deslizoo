@@ -11,8 +11,8 @@
 <script>window.ponerTema = (t) => { const o = t === 'oscuro' || t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.tema = o ? 'oscuro' : 'claro'; document.querySelector('meta[name=theme-color]').content = o ? '#16344a' : '#e5eef3'; return o; };
 try { ponerTema(JSON.parse(localStorage.getItem('nimbo-1'))?.ajustes?.tema); } catch { ponerTema(); }</script>
 <script>addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.pedidoInstalar = e; });</script>
-  <script type="module" crossorigin src="./assets/index-BPqWWJWh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CV7Gx67g.css">
+  <script type="module" crossorigin src="./assets/index-C_FVvLxd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BRSVDSmB.css">
 </head>
 <body class="cargando" data-vista="inicio">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -69,7 +69,8 @@ try { ponerTema(JSON.parse(localStorage.getItem('nimbo-1'))?.ajustes?.tema); } c
   <label><span>Música</span><input type="checkbox" role="switch" data-aj="musica"></label><label><span>Efectos</span><input type="checkbox" role="switch" data-aj="efectos"></label><label><span>Vibración</span><input type="checkbox" role="switch" data-aj="vibracion"></label>
   <fieldset><legend>Tema</legend><div class="opciones tres"><label><input type="radio" name="tema" value="auto"><span>Auto</span></label><label><input type="radio" name="tema" value="claro"><span>Claro</span></label><label><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label></div></fieldset>
   <fieldset><legend>Gráficos</legend><div class="opciones"><label><input type="radio" name="calidad" value="auto"><span>Auto</span></label><label><input type="radio" name="calidad" value="alta"><span>Alta</span></label><label><input type="radio" name="calidad" value="media"><span>Media</span></label><label><input type="radio" name="calidad" value="baja"><span>Baja</span></label></div></fieldset></div>
-  <button class="principal" id="aj-listo">Listo</button><button class="secundario inst-aj" data-instalar hidden>Instalar como aplicación</button><button class="texto" id="borrar">Borrar mi progreso</button></section></div>
+  <button class="principal" id="aj-listo">Listo</button><button class="secundario inst-aj" data-instalar hidden>Instalar como aplicación</button><button class="texto" id="ver-placa" hidden>Cómo hacer que vaya más fluido</button><button class="texto" id="borrar">Borrar mi progreso</button></section></div>
+<div class="capa" id="placa" role="dialog" aria-modal="true" aria-labelledby="t-pl" hidden><section class="hoja carta"><h2 class="corte" id="t-pl">Puede ir más fluido</h2><p>Tu navegador no está usando la placa de video, casi siempre porque tiene apagada la aceleración por hardware. Mientras tanto, el juego va en una versión más simple.</p><ol class="pasos"><li>Abrí la configuración del navegador.</li><li>Buscá «aceleración» y activá «Usar aceleración por hardware».</li><li>Cerrá el navegador del todo y volvé a entrar.</li></ol><button class="principal" id="pl-listo">Entendido</button></section></div>
 <div id="premio" role="dialog" aria-modal="true" aria-labelledby="pr-nombre" hidden><i class="rayos"></i><i class="fulgor"></i><div class="pr-txt"><p>Se suma al equipo</p><h2 class="titulo" id="pr-nombre"></h2><button class="principal" id="pr-listo">Jugar</button></div></div>
 <button id="entrada" hidden><b class="logo">Deslizoo</b><span>Tocá para empezar</span></button>
 <button class="en-inst" data-instalar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Instalar</button>
