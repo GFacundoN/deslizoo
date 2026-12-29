@@ -10,9 +10,10 @@
 <title>Deslizoo</title>
 <script>window.ponerTema = (t) => { const o = t === 'oscuro' || t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.tema = o ? 'oscuro' : 'claro'; document.querySelector('meta[name=theme-color]').content = o ? '#16344a' : '#e5eef3'; return o; };
 try { ponerTema(JSON.parse(localStorage.getItem('nimbo-1'))?.ajustes?.tema); } catch { ponerTema(); }</script>
+<script>window.cargar = (p) => { const b = document.querySelector('#avance i'); if (b) b.style.transform = `scaleX(${p})`; };</script>
 <script>addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.pedidoInstalar = e; });</script>
-  <script type="module" crossorigin src="./assets/index-C_FVvLxd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BRSVDSmB.css">
+  <script type="module" crossorigin src="./assets/index-DN7-R0vV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaXVJ6ES.css">
 </head>
 <body class="cargando" data-vista="inicio">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -74,7 +75,7 @@ try { ponerTema(JSON.parse(localStorage.getItem('nimbo-1'))?.ajustes?.tema); } c
 <div id="premio" role="dialog" aria-modal="true" aria-labelledby="pr-nombre" hidden><i class="rayos"></i><i class="fulgor"></i><div class="pr-txt"><p>Se suma al equipo</p><h2 class="titulo" id="pr-nombre"></h2><button class="principal" id="pr-listo">Jugar</button></div></div>
 <button id="entrada" hidden><b class="logo">Deslizoo</b><span>Tocá para empezar</span></button>
 <button class="en-inst" data-instalar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Instalar</button>
-<div class="velo visible" id="velo"><svg class="puntos" viewBox="0 0 40 40" role="img" aria-label="Cargando"><circle cx="20" cy="20" r="15" pathLength="10" stroke-dasharray="0 1" stroke-linecap="round"/></svg></div>
+<div class="velo visible" id="velo"><b class="logo">Deslizoo</b><i id="avance" aria-hidden="true"><i></i></i><svg class="puntos" viewBox="0 0 40 40" role="img" aria-label="Cargando"><circle cx="20" cy="20" r="15" pathLength="10" stroke-dasharray="0 1" stroke-linecap="round"/></svg></div>
 <div class="aviso" id="aviso" role="status"></div>
 </body>
 </html>
